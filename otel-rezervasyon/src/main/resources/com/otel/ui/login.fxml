@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otel.ui.LoginController"
+      alignment="CENTER" spacing="12" style="-fx-background-color: #f4f6f8;">
+    <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+    <Label text="Otel Rezervasyon Sistemi" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    <Label text="Giriş yapın" style="-fx-text-fill: #666;"/>
+
+    <VBox spacing="8" maxWidth="320">
+        <TextField fx:id="loginField" promptText="E-posta veya müşteri no"/>
+        <PasswordField fx:id="passwordField" promptText="Şifre" onAction="#onLogin"/>
+        <Button text="Giriş Yap" defaultButton="true" maxWidth="Infinity" onAction="#onLogin"/>
+        <Hyperlink text="Hesabınız yok mu? Kayıt olun" onAction="#onRegister"/>
+        <Label fx:id="errorLabel" style="-fx-text-fill: #c0392b;" wrapText="true"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otel.ui.DashboardController">
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #1e5631;">
+            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+            <Label fx:id="welcomeLabel" style="-fx-text-fill: white; -fx-font-size: 15px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Personel" style="-fx-text-fill: #c8e6c9;"/>
+            <Button text="Çıkış" onAction="#onLogout"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Müşteriler">
+                <Label text="TODO (Kişi A): müşteri listesi/arama (ad, soyad, telefon, no), yeni müşteri, müşteri detayı"/>
+            </Tab>
+            <Tab text="Odalar">
+                <Label text="TODO (Kişi B): oda CRUD, numara/tip/kapasite ile arama, oda durumları"/>
+            </Tab>
+            <Tab text="Rezervasyonlar">
+                <Label text="TODO (Kişi C): filtreleme, müşteri adına rezervasyon, check-in / check-out"/>
+            </Tab>
+            <Tab text="Ödemeler">
+                <Label text="TODO (Kişi C): ödeme kaydı ve ödeme durumu görüntüleme"/>
+            </Tab>
+            <Tab text="İşlem Günlüğü">
+                <Label text="TODO (Kişi B): Observer ile dolan activity_logs tablosunun listesi"/>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
