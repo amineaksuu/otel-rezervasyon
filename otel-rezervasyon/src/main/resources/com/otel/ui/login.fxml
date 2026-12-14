@@ -4,19 +4,33 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.otel.ui.LoginController"
-      alignment="CENTER" spacing="12" style="-fx-background-color: #f4f6f8;">
-    <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.otel.ui.LoginController"
+           style="-fx-background-color: linear-gradient(to bottom right, #1f6f8b, #23303b);">
 
-    <Label text="Otel Rezervasyon Sistemi" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-    <Label text="Giriş yapın" style="-fx-text-fill: #666;"/>
+    <VBox styleClass="card" spacing="14" maxWidth="430" maxHeight="-Infinity" alignment="CENTER_LEFT">
+        <padding><Insets top="34" right="34" bottom="30" left="34"/></padding>
 
-    <VBox spacing="8" maxWidth="320">
-        <TextField fx:id="loginField" promptText="E-posta veya müşteri no"/>
-        <PasswordField fx:id="passwordField" promptText="Şifre" onAction="#onLogin"/>
-        <Button text="Giriş Yap" defaultButton="true" maxWidth="Infinity" onAction="#onLogin"/>
-        <Hyperlink text="Hesabınız yok mu? Kayıt olun" onAction="#onRegister"/>
-        <Label fx:id="errorLabel" style="-fx-text-fill: #c0392b;" wrapText="true"/>
+        <Label text="OTEL" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1f6f8b; -fx-background-color: #e3f1f6; -fx-background-radius: 4; -fx-padding: 3 8 3 8;"/>
+        <Label text="Otel Rezervasyon Sistemi" styleClass="page-title"/>
+        <Label text="Devam etmek için hesabınıza giriş yapın" styleClass="muted"/>
+
+        <VBox spacing="4">
+            <padding><Insets top="8"/></padding>
+            <Label text="E-posta veya müşteri no" styleClass="field-label"/>
+            <TextField fx:id="loginField" promptText="ornek@mail.com veya M0001"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Şifre" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="••••••" onAction="#onLogin"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="error-text" wrapText="true"/>
+        <Button text="Giriş Yap" defaultButton="true" maxWidth="Infinity" onAction="#onLogin" styleClass="primary"/>
+
+        <HBox alignment="CENTER" spacing="2">
+            <Label text="Hesabınız yok mu?" styleClass="muted"/>
+            <Hyperlink text="Kayıt olun" onAction="#onRegister"/>
+        </HBox>
     </VBox>
-</VBox>
+</StackPane>

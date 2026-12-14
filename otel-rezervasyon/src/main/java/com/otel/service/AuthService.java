@@ -1,9 +1,11 @@
 package com.otel.service;
 
 import com.otel.config.SessionManager;
+import com.otel.dao.ReservationViewDAO;
 import com.otel.dao.UserDAO;
 import com.otel.factory.UserFactory;
 import com.otel.model.Customer;
+import com.otel.model.ReservationView;
 import com.otel.model.Role;
 import com.otel.model.User;
 import com.otel.util.PasswordHasher;
@@ -15,6 +17,7 @@ import java.util.List;
 public class AuthService {
 
     private final UserDAO userDAO = new UserDAO();
+    private final ReservationViewDAO reservationViewDAO = new ReservationViewDAO();
     private final SessionManager session = SessionManager.getInstance();
 
     public User login(String login, String password) {
@@ -57,7 +60,10 @@ public class AuthService {
         Validator.email(email);
         Validator.phone(phone);
         User me = session.getCurrentUser();
-        userDAO.updateContact(me.getId(), email, phone);
+        if (userDAO.emailExistsForOther(email.trim(), me.getId())) {
+            throw new IllegalArgumentException("Bu e-posta başka bir kullanıcı tarafından kullanılıyor.");
+        }
+        userDAO.updateContact(me.getId(), email.trim(), phone.trim());
         me.setEmail(email);
         me.setPhone(phone);
     }
@@ -76,5 +82,46 @@ public class AuthService {
     public List<User> searchCustomers(String keyword) {
         session.requireRole(Role.STAFF);
         return userDAO.searchCustomers(keyword == null ? "" : keyword.trim());
+    }
+
+    /** Personel müşteri adına kayıt açar (şifreyi müşteriye iletir, müşteri sonra değiştirebilir). */
+    public Customer createCustomerByStaff(String firstName, String lastName, String email,
+                                          String phone, String password) {
+        session.requireRole(Role.STAFF);
+        return registerCustomer(firstName, lastName, email, phone, password);
+    }
+
+    /** Personel müşterinin ad, soyad ve iletişim bilgilerini günceller. */
+    public void updateCustomerByStaff(User customer) {
+        session.requireRole(Role.STAFF);
+        Validator.notBlank(customer.getFirstName(), "Ad");
+        Validator.notBlank(customer.getLastName(), "Soyad");
+        Validator.email(customer.getEmail());
+        Validator.phone(customer.getPhone());
+        if (userDAO.emailExistsForOther(customer.getEmail(), customer.getId())) {
+            throw new IllegalArgumentException("Bu e-posta başka bir kullanıcı tarafından kullanılıyor.");
+        }
+        userDAO.updateProfile(customer);
+    }
+
+    /** Müşteri detayı: tüm rezervasyonları, ödeme durumlarıyla birlikte. */
+    public List<ReservationView> customerReservations(int customerId) {
+        session.requireRole(Role.STAFF);
+        return reservationViewDAO.byCustomer(customerId);
+    }
+
+    /** Müşteri detayı: tamamlanmış (check-out yapılmış) konaklamalar. */
+    public List<ReservationView> customerPastStays(int customerId) {
+        session.requireRole(Role.STAFF);
+        return reservationViewDAO.pastStays(customerId);
+    }
+
+    /** İş kuralı: rezervasyon geçmişi olan müşteri silinemez (kayıt bütünlüğü). */
+    public void deleteCustomer(int customerId) {
+        session.requireRole(Role.STAFF);
+        if (userDAO.hasReservations(customerId)) {
+            throw new IllegalArgumentException("Rezervasyon kaydı olan müşteri silinemez.");
+        }
+        userDAO.delete(customerId);
     }
 }

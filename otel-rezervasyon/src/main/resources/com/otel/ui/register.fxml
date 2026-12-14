@@ -4,43 +4,55 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.otel.ui.RegisterController"
-      alignment="CENTER" spacing="12" style="-fx-background-color: #f4f6f8;">
-    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.otel.ui.RegisterController"
+           style="-fx-background-color: linear-gradient(to bottom right, #1f6f8b, #23303b);">
 
-    <Label text="Yeni Müşteri Kaydı" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
-    <Label text="Tüm alanları doldurun" style="-fx-text-fill: #666;"/>
+    <VBox styleClass="card" spacing="12" maxWidth="460" maxHeight="-Infinity">
+        <padding><Insets top="30" right="34" bottom="28" left="34"/></padding>
 
-    <GridPane hgap="10" vgap="8" maxWidth="420">
-        <columnConstraints>
-            <ColumnConstraints minWidth="110"/>
-            <ColumnConstraints hgrow="ALWAYS"/>
-        </columnConstraints>
+        <Label text="Yeni Müşteri Kaydı" styleClass="page-title"/>
+        <Label text="Rezervasyon yapabilmek için hesap oluşturun" styleClass="muted"/>
 
-        <Label text="Ad:"           GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="firstNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <GridPane hgap="12" vgap="10">
+            <padding><Insets top="8"/></padding>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
 
-        <Label text="Soyad:"        GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <TextField fx:id="lastNameField"  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="Ad" styleClass="field-label"/>
+                <TextField fx:id="firstNameField"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="Soyad" styleClass="field-label"/>
+                <TextField fx:id="lastNameField"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2">
+                <Label text="E-posta" styleClass="field-label"/>
+                <TextField fx:id="emailField" promptText="ornek@mail.com"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="2">
+                <Label text="Telefon" styleClass="field-label"/>
+                <TextField fx:id="phoneField" promptText="05XXXXXXXXX"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                <Label text="Şifre" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="En az 6 karakter"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                <Label text="Şifre (tekrar)" styleClass="field-label"/>
+                <PasswordField fx:id="passwordAgainField"/>
+            </VBox>
+        </GridPane>
 
-        <Label text="E-posta:"      GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <TextField fx:id="emailField" promptText="ornek@mail.com" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label fx:id="errorLabel" styleClass="error-text" wrapText="true"/>
 
-        <Label text="Telefon:"      GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-        <TextField fx:id="phoneField" promptText="05XXXXXXXXX" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-
-        <Label text="Şifre:"        GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-        <PasswordField fx:id="passwordField" promptText="En az 6 karakter" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-
-        <Label text="Şifre (tekrar):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-        <PasswordField fx:id="passwordAgainField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-    </GridPane>
-
-    <HBox spacing="10" alignment="CENTER" maxWidth="420">
-        <Button text="Geri" cancelButton="true" onAction="#onBack" prefWidth="120"/>
-        <Button text="Kayıt Ol" defaultButton="true" onAction="#onRegister" prefWidth="200"/>
-    </HBox>
-
-    <Label fx:id="errorLabel" style="-fx-text-fill: #c0392b;" wrapText="true" maxWidth="420"/>
-</VBox>
+        <HBox spacing="10">
+            <Button text="← Geri" cancelButton="true" onAction="#onBack"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Kayıt Ol" defaultButton="true" onAction="#onRegister" styleClass="primary" prefWidth="160"/>
+        </HBox>
+    </VBox>
+</StackPane>
