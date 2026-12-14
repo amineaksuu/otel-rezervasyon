@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.otel.ui.DashboardController">
     <top>
-        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #2c3e50;">
-            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
-            <Label fx:id="welcomeLabel" style="-fx-text-fill: white; -fx-font-size: 15px;"/>
+        <HBox styleClass="header, customer" spacing="12" alignment="CENTER_LEFT">
+            <VBox>
+                <Label text="Otel Rezervasyon" styleClass="header-title"/>
+                <Label fx:id="welcomeLabel" styleClass="header-sub"/>
+            </VBox>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label text="Müşteri" style="-fx-text-fill: #bdc3c7;"/>
-            <Button text="Çıkış" onAction="#onLogout"/>
+            <Label text="Müşteri" styleClass="role-badge"/>
+            <Button text="Çıkış" onAction="#onLogout" styleClass="ghost"/>
         </HBox>
     </top>
     <center>
@@ -27,7 +28,7 @@
                 <Label text="TODO (Kişi C): tarih, oda ve ücret bilgileriyle tamamlanan konaklamalar"/>
             </Tab>
             <Tab text="Profilim">
-                <Label text="TODO (Kişi A): profil görüntüleme, iletişim bilgisi güncelleme, şifre değiştirme"/>
+                <fx:include source="profile.fxml"/>
             </Tab>
         </TabPane>
     </center>

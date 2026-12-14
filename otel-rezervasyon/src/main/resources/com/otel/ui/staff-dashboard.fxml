@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.otel.ui.DashboardController">
     <top>
-        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #1e5631;">
-            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
-            <Label fx:id="welcomeLabel" style="-fx-text-fill: white; -fx-font-size: 15px;"/>
+        <HBox styleClass="header, staff" spacing="12" alignment="CENTER_LEFT">
+            <VBox>
+                <Label text="Otel Yönetim Paneli" styleClass="header-title"/>
+                <Label fx:id="welcomeLabel" styleClass="header-sub"/>
+            </VBox>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label text="Personel" style="-fx-text-fill: #c8e6c9;"/>
-            <Button text="Çıkış" onAction="#onLogout"/>
+            <Label text="Personel" styleClass="role-badge"/>
+            <Button text="Çıkış" onAction="#onLogout" styleClass="ghost"/>
         </HBox>
     </top>
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE">
             <Tab text="Müşteriler">
-                <Label text="TODO (Kişi A): müşteri listesi/arama (ad, soyad, telefon, no), yeni müşteri, müşteri detayı"/>
+                <fx:include source="staff-customers.fxml"/>
             </Tab>
             <Tab text="Odalar">
                 <Label text="TODO (Kişi B): oda CRUD, numara/tip/kapasite ile arama, oda durumları"/>

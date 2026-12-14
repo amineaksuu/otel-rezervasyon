@@ -64,6 +64,23 @@ public class UserDAO extends BaseDAO<User> {
                 like, like, like, like);
     }
 
+    public void updateProfile(User u) {
+        update("UPDATE users SET first_name = ?, last_name = ?, email = ?, phone = ? WHERE id = ?",
+                u.getFirstName(), u.getLastName(), u.getEmail(), u.getPhone(), u.getId());
+    }
+
+    public boolean emailExistsForOther(String email, int userId) {
+        return exists("SELECT 1 FROM users WHERE email = ? AND id <> ?", email, userId);
+    }
+
+    public void delete(int userId) {
+        update("DELETE FROM users WHERE id = ?", userId);
+    }
+
+    public boolean hasReservations(int userId) {
+        return exists("SELECT 1 FROM reservations WHERE customer_id = ?", userId);
+    }
+
     public String nextCustomerNo() {
         return queryOne("SELECT * FROM users WHERE role = 'CUSTOMER' ORDER BY id DESC LIMIT 1")
                 .map(u -> ((Customer) u).getCustomerNo())
