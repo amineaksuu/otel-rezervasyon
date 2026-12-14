@@ -31,7 +31,6 @@ public class LoginController {
 
     @FXML
     private void onRegister() {
-        // TODO(Kişi A): register.fxml + RegisterController -> Services.auth().registerCustomer(...)
-        SceneNavigator.info("Kayıt ekranı henüz hazırlanmadı (Kişi A).");
+        SceneNavigator.goTo("register.fxml");
     }
 }

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otel.ui.RegisterController"
+      alignment="CENTER" spacing="12" style="-fx-background-color: #f4f6f8;">
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+    <Label text="Yeni Müşteri Kaydı" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <Label text="Tüm alanları doldurun" style="-fx-text-fill: #666;"/>
+
+    <GridPane hgap="10" vgap="8" maxWidth="420">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Ad:"           GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="firstNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Soyad:"        GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="lastNameField"  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="E-posta:"      GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="emailField" promptText="ornek@mail.com" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Telefon:"      GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="phoneField" promptText="05XXXXXXXXX" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Şifre:"        GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="passwordField" promptText="En az 6 karakter" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Şifre (tekrar):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="passwordAgainField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER" maxWidth="420">
+        <Button text="Geri" cancelButton="true" onAction="#onBack" prefWidth="120"/>
+        <Button text="Kayıt Ol" defaultButton="true" onAction="#onRegister" prefWidth="200"/>
+    </HBox>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: #c0392b;" wrapText="true" maxWidth="420"/>
+</VBox>
