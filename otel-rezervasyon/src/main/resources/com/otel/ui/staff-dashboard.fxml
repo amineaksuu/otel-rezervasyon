@@ -25,7 +25,7 @@
                 <Label text="TODO (Kişi B): oda CRUD, numara/tip/kapasite ile arama, oda durumları"/>
             </Tab>
             <Tab text="Rezervasyonlar">
-                <Label text="TODO (Kişi C): filtreleme, müşteri adına rezervasyon, check-in / check-out"/>
+                <fx:include source="staff-reservations.fxml"/>
             </Tab>
             <Tab text="Ödemeler">
                 <Label text="TODO (Kişi C): ödeme kaydı ve ödeme durumu görüntüleme"/>
