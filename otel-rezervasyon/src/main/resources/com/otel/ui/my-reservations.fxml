@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Müşteri "Rezervasyonlarım" sekmesi (Kişi C): aktif rezervasyonlar ve iptal -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otel.ui.MyReservationsController" spacing="14">
+    <padding><Insets top="22" right="24" bottom="20" left="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox>
+            <Label text="Rezervasyonlarım" styleClass="page-title"/>
+            <Label fx:id="countLabel" styleClass="muted"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Yenile" onAction="#onRefresh"/>
+        <Button fx:id="cancelButton" text="İptal Et" onAction="#onCancel" styleClass="danger"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Aktif rezervasyonunuz bulunmuyor." styleClass="muted"/></placeholder>
+    </TableView>
+
+    <Label text="İpucu: Yalnızca 'Onaylandı' durumundaki rezervasyonlar iptal edilebilir." styleClass="muted"/>
+</VBox>

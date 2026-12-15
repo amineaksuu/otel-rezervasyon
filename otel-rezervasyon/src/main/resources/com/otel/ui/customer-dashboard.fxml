@@ -22,10 +22,10 @@
                 <Label text="TODO (Kişi B + C): tarih, kişi sayısı, oda tipi ile arama; sonuç tablosu; Rezerve Et butonu"/>
             </Tab>
             <Tab text="Rezervasyonlarım">
-                <Label text="TODO (Kişi C): rezervasyon listesi, detay, iptal (yalnızca 'Onaylandı' durumunda)"/>
+                <fx:include source="my-reservations.fxml"/>
             </Tab>
             <Tab text="Geçmiş Konaklamalar">
-                <Label text="TODO (Kişi C): tarih, oda ve ücret bilgileriyle tamamlanan konaklamalar"/>
+                <fx:include source="past-stays.fxml"/>
             </Tab>
             <Tab text="Profilim">
                 <fx:include source="profile.fxml"/>
