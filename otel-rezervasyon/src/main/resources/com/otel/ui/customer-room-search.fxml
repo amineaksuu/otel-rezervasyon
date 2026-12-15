@@ -35,4 +35,10 @@
     <TableView fx:id="table" VBox.vgrow="ALWAYS">
         <placeholder><Label text="Aramak için tarihleri seçin." styleClass="muted"/></placeholder>
     </TableView>
+
+    <!-- Rezervasyon (Kişi C) -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        <Button text="Rezerve Et" onAction="#onReserve" styleClass="primary" minWidth="-Infinity"/>
+    </HBox>
 </VBox>

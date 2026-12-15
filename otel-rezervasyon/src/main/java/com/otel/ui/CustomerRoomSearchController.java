@@ -1,9 +1,11 @@
 package com.otel.ui;
 
 import com.otel.dao.DataAccessException;
+import com.otel.model.Reservation;
 import com.otel.model.Room;
 import com.otel.model.RoomType;
 import com.otel.pricing.PricingStrategy;
+import com.otel.service.ReservationService;
 import com.otel.service.Services;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -16,6 +18,7 @@ import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TableView;
 import javafx.util.StringConverter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -23,8 +26,7 @@ import java.util.List;
 /**
  * Müşterinin oda arama sekmesi (Kişi B). Tarih + kişi sayısı + tip ile müsait odaları listeler;
  * tahmini toplam, personelin seçtiği fiyat stratejisiyle hesaplanır.
- * "Rezerve Et" butonu Kişi C'nin işi: seçili oda için getSelectedRoom(), getCheckIn(), getCheckOut(),
- * getGuests() kullanılarak Services.reservations().bookForMe(...) çağrılır.
+ * "Rezerve Et" (Kişi C): seçili oda için onay alınır ve Services.reservations().bookForMe(...) çağrılır.
  */
 public class CustomerRoomSearchController {
 
@@ -34,6 +36,12 @@ public class CustomerRoomSearchController {
     @FXML private ComboBox<RoomType> typeCombo;
     @FXML private TableView<Room> table;
     @FXML private Label summaryLabel;
+    @FXML private Label errorLabel;
+
+    /** Tablodaki sonuçların ait olduğu son başarılı arama; rezervasyon yalnızca bu kriterlerle yapılır. */
+    private record Search(LocalDate in, LocalDate out, int guests, RoomType type) { }
+
+    private Search lastSearch;
 
     @FXML
     private void initialize() {
@@ -68,10 +76,13 @@ public class CustomerRoomSearchController {
         table.getColumns().add(Columns.of("Gecelik Fiyat", (Room r) -> Columns.money(r.getNightlyPrice()), 120));
         table.getColumns().add(Columns.of("Tahmini Toplam", this::estimatedTotal, 130));
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+
+        table.getSelectionModel().selectedItemProperty().addListener((obs, old, selected) -> errorLabel.setText(""));
     }
 
     @FXML
     private void onSearch() {
+        errorLabel.setText("");
         LocalDate in = checkInPicker.getValue();
         LocalDate out = checkOutPicker.getValue();
         if (in == null || out == null) {
@@ -80,11 +91,7 @@ public class CustomerRoomSearchController {
         }
         try {
             int guests = Integer.parseInt(guestSpinner.getEditor().getText().trim());
-            List<Room> rooms = Services.reservations().searchAvailableRooms(in, out, guests, typeCombo.getValue());
-            table.setItems(FXCollections.observableArrayList(rooms));
-            long nights = ChronoUnit.DAYS.between(in, out);
-            summaryLabel.setText(rooms.size() + " müsait oda bulundu · " + nights + " gece · " + guests + " kişi · "
-                    + Services.reservations().reservations().getPricingStrategy().getName());
+            showRooms(new Search(in, out, guests, typeCombo.getValue()));
         } catch (NumberFormatException e) {
             SceneNavigator.error("Kişi sayısı için bir sayı girin.");
         } catch (IllegalArgumentException e) {
@@ -94,13 +101,85 @@ public class CustomerRoomSearchController {
         }
     }
 
+    private void showRooms(Search s) {
+        List<Room> rooms = Services.reservations().searchAvailableRooms(s.in(), s.out(), s.guests(), s.type());
+        table.setItems(FXCollections.observableArrayList(rooms));
+        lastSearch = s;
+        long nights = ChronoUnit.DAYS.between(s.in(), s.out());
+        summaryLabel.setText(rooms.size() + " müsait oda bulundu · " + nights + " gece · " + s.guests() + " kişi · "
+                + Services.reservations().reservations().getPricingStrategy().getName());
+    }
+
+    // ---- Rezervasyon (Kişi C) ----
+    @FXML
+    private void onReserve() {
+        errorLabel.setText("");
+        Room room = getSelectedRoom();
+        LocalDate in = getCheckIn();
+        LocalDate out = getCheckOut();
+        int guests;
+        try {
+            ReservationService.validateDates(in, out);
+            guests = getGuests();
+        } catch (NumberFormatException e) {            // IllegalArgumentException'ın alt sınıfı, önce yakalanmalı
+            errorLabel.setText("Kişi sayısı için bir sayı girin.");
+            return;
+        } catch (IllegalArgumentException e) {
+            errorLabel.setText(e.getMessage());
+            return;
+        }
+        if (lastSearch == null) {
+            errorLabel.setText("Önce \"Ara\" ile müsait odaları listeleyin.");
+            return;
+        }
+        // Aramadan sonra tarih/kişi değiştiyse tablodaki müsaitlik ve tutarlar artık geçerli değildir
+        if (!in.equals(lastSearch.in()) || !out.equals(lastSearch.out()) || guests != lastSearch.guests()) {
+            errorLabel.setText("Tarih veya kişi sayısı değişti. Lütfen yeniden \"Ara\" butonuna basın.");
+            return;
+        }
+        if (room == null) {
+            errorLabel.setText("Lütfen listeden bir oda seçin.");
+            return;
+        }
+
+        BigDecimal total = Services.reservations().reservations().getPricingStrategy().calculate(room, in, out);
+        if (!ReservationConfirmDialog.show(room, in, out, guests, total)) {
+            return;
+        }
+
+        try {
+            Reservation r = Services.reservations().bookForMe(room.getId(), in, out, guests);
+            refreshRooms("Rezervasyonunuz oluşturuldu ancak oda listesi yenilenemedi.");
+            SceneNavigator.info("Rezervasyonunuz oluşturuldu.\n\nRezervasyon no: " + r.getId()
+                    + "\nOda: " + room.getRoomNumber()
+                    + "\nToplam tutar: " + Columns.money(r.getTotalPrice())
+                    + "\n\n\"Rezervasyonlarım\" sekmesinde \"Yenile\" ile görebilirsiniz.");
+        } catch (IllegalArgumentException e) {         // ör. oda bu sırada başkası tarafından rezerve edildi
+            refreshRooms("");
+            errorLabel.setText(e.getMessage());
+        } catch (DataAccessException e) {
+            // Kayıt eklendikten sonra (oda durumu/günlük yazılırken) da oluşabilir; kesin "yapılmadı" denmez
+            errorLabel.setText("Veritabanı hatası: " + e.getMessage()
+                    + " Tekrar denemeden önce \"Rezervasyonlarım\" sekmesini kontrol edin.");
+        }
+    }
+
+    /** Son aramayı tekrarlar; yenileme hatası, tamamlanmış rezervasyonu başarısız göstermemelidir. */
+    private void refreshRooms(String failureMessage) {
+        try {
+            showRooms(lastSearch);
+        } catch (DataAccessException e) {
+            errorLabel.setText(failureMessage);
+        }
+    }
+
     /** Tutar, aktif fiyat stratejisiyle (Strategy) hesaplanır; gece sayısı x fiyat ile aynı olmak zorunda değil. */
     private String estimatedTotal(Room room) {
         PricingStrategy strategy = Services.reservations().reservations().getPricingStrategy();
         return Columns.money(strategy.calculate(room, checkInPicker.getValue(), checkOutPicker.getValue()));
     }
 
-    // ---- Kişi C için erişimciler ----
+    // ---- Form erişimcileri ----
     public Room getSelectedRoom() { return table.getSelectionModel().getSelectedItem(); }
     public LocalDate getCheckIn() { return checkInPicker.getValue(); }
     public LocalDate getCheckOut() { return checkOutPicker.getValue(); }
