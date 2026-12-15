@@ -1,14 +1,16 @@
 /* =====================================================================
-   Otel Rezervasyon Sistemi - ortak tema
+   28 Hotel - ortak tema (bordo + lacivert)
    Tüm ekranlara SceneNavigator tarafından otomatik uygulanır.
    Kullanılabilir sınıflar: .primary .danger .ghost .card .page-title
    .section-title .muted .error-text .success-text .badge
    ===================================================================== */
 
 .root {
-    -primary: #1f6f8b;
-    -primary-dark: #17566c;
-    -accent: #e9a23b;
+    -primary: #8b1e3f;        /* bordo */
+    -primary-dark: #6d1631;
+    -navy: #1b3a6b;           /* lacivert */
+    -navy-light: #2b5797;
+    -accent: #c9a24a;         /* altın detay */
     -danger: #c0392b;
     -success: #1e7e34;
     -bg: #f3f5f8;
@@ -99,8 +101,8 @@
 
 /* ---------- Üst bar ---------- */
 .header { -fx-padding: 14 22 14 22; }
-.header.customer { -fx-background-color: linear-gradient(to right, #1f6f8b, #2a8aa8); }
-.header.staff    { -fx-background-color: linear-gradient(to right, #23303b, #34495e); }
+.header.customer { -fx-background-color: linear-gradient(to right, #1b3a6b, #2b5797); }
+.header.staff    { -fx-background-color: linear-gradient(to right, #5c1229, #8b1e3f); }
 .header .label   { -fx-text-fill: white; }
 .header-title    { -fx-font-size: 17px; -fx-font-weight: bold; }
 .header-sub      { -fx-opacity: 0.8; }
@@ -148,8 +150,8 @@
 .table-view .column-header-background { -fx-background-color: #f7f9fb; }
 .table-row-cell { -fx-background-color: white; -fx-cell-size: 34; -fx-border-color: transparent transparent #f0f2f5 transparent; }
 .table-row-cell:odd { -fx-background-color: #fbfcfd; }
-.table-row-cell:hover { -fx-background-color: #eef6f9; }
-.table-row-cell:selected { -fx-background-color: #d7ecf3; }
+.table-row-cell:hover { -fx-background-color: #eef3fa; }
+.table-row-cell:selected { -fx-background-color: #dbe5f4; }
 .table-row-cell:selected .table-cell { -fx-text-fill: -text; }
 .table-cell { -fx-padding: 0 0 0 8; -fx-border-color: transparent; -fx-alignment: center-left; }
 .table-view .placeholder .label { -fx-text-fill: -muted; }
@@ -172,5 +174,22 @@
     -fx-background-radius: 8;
     -fx-padding: 10 16 10 16;
 }
-.stat-value { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -primary; }
+.stat-value { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -navy; }
 .stat-label { -fx-text-fill: -muted; -fx-font-size: 12px; }
+
+/* ---------- Marka (28 Hotel) ---------- */
+.auth-background { -fx-background-color: linear-gradient(to bottom right, #8b1e3f, #1b3a6b); }
+.brand-logo {
+    -fx-background-color: linear-gradient(to bottom right, #8b1e3f, #1b3a6b);
+    -fx-background-radius: 30;
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-min-width: 52; -fx-min-height: 52; -fx-max-width: 52; -fx-max-height: 52;
+    -fx-alignment: center;
+}
+.brand-name { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -navy; }
+.brand-line {
+    -fx-background-color: -accent;
+    -fx-min-height: 3; -fx-max-height: 3; -fx-pref-width: 48; -fx-max-width: 48;
+}

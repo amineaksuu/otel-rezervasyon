@@ -8,7 +8,7 @@
     <top>
         <HBox styleClass="header, staff" spacing="12" alignment="CENTER_LEFT">
             <VBox>
-                <Label text="Otel Yönetim Paneli" styleClass="header-title"/>
+                <Label text="28 HOTEL Yönetim Paneli" styleClass="header-title"/>
                 <Label fx:id="welcomeLabel" styleClass="header-sub"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
