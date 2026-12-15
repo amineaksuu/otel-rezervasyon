@@ -1,0 +1,176 @@
+/* =====================================================================
+   Otel Rezervasyon Sistemi - ortak tema
+   Tüm ekranlara SceneNavigator tarafından otomatik uygulanır.
+   Kullanılabilir sınıflar: .primary .danger .ghost .card .page-title
+   .section-title .muted .error-text .success-text .badge
+   ===================================================================== */
+
+.root {
+    -primary: #1f6f8b;
+    -primary-dark: #17566c;
+    -accent: #e9a23b;
+    -danger: #c0392b;
+    -success: #1e7e34;
+    -bg: #f3f5f8;
+    -surface: #ffffff;
+    -border: #dfe4ea;
+    -text: #23303b;
+    -muted: #6b7785;
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: -bg;
+    -fx-text-fill: -text;
+    -fx-accent: -primary;
+    -fx-focus-color: -primary;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ---------- Metin ---------- */
+.label { -fx-text-fill: -text; }
+.page-title { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -text; }
+.section-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -text; }
+.muted { -fx-text-fill: -muted; }
+.error-text { -fx-text-fill: -danger; }
+.success-text { -fx-text-fill: -success; }
+.field-label { -fx-text-fill: -muted; -fx-font-size: 12px; }
+.value-strong { -fx-font-weight: bold; }
+
+/* ---------- Kart ---------- */
+.card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -border;
+    -fx-border-radius: 10;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(20, 40, 60, 0.08), 14, 0, 0, 3);
+}
+
+/* ---------- Giriş alanları ---------- */
+.text-field, .password-field, .combo-box, .date-picker, .spinner {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: -border;
+    -fx-border-radius: 6;
+    -fx-padding: 7 10 7 10;
+    -fx-prompt-text-fill: #a3adb8;
+}
+.text-field:focused, .password-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: -primary;
+    -fx-border-width: 1.5;
+}
+.date-picker .text-field, .spinner .text-field, .combo-box .text-field {
+    -fx-border-width: 0; -fx-padding: 0;
+}
+
+/* ---------- Butonlar ---------- */
+.button {
+    -fx-background-color: white;
+    -fx-text-fill: -text;
+    -fx-background-radius: 6;
+    -fx-border-color: -border;
+    -fx-border-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #eef2f6; }
+.button:pressed { -fx-background-color: #e2e8ee; }
+.button:disabled { -fx-opacity: 0.45; }
+
+.button.primary, .button:default {
+    -fx-background-color: -primary;
+    -fx-text-fill: white;
+    -fx-border-color: -primary;
+    -fx-font-weight: bold;
+}
+.button.primary:hover, .button:default:hover { -fx-background-color: -primary-dark; -fx-border-color: -primary-dark; }
+
+.button.danger { -fx-text-fill: -danger; -fx-border-color: #e8b4ae; }
+.button.danger:hover { -fx-background-color: #fbeceb; }
+
+.button.ghost {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255, 255, 255, 0.55);
+    -fx-text-fill: white;
+}
+.button.ghost:hover { -fx-background-color: rgba(255, 255, 255, 0.15); }
+
+.hyperlink { -fx-text-fill: -primary; -fx-border-color: transparent; }
+
+/* ---------- Üst bar ---------- */
+.header { -fx-padding: 14 22 14 22; }
+.header.customer { -fx-background-color: linear-gradient(to right, #1f6f8b, #2a8aa8); }
+.header.staff    { -fx-background-color: linear-gradient(to right, #23303b, #34495e); }
+.header .label   { -fx-text-fill: white; }
+.header-title    { -fx-font-size: 17px; -fx-font-weight: bold; }
+.header-sub      { -fx-opacity: 0.8; }
+.role-badge {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-background-radius: 12;
+    -fx-padding: 3 12 3 12;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Sekmeler ---------- */
+.tab-pane > .tab-header-area { -fx-padding: 8 16 0 16; }
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent -border transparent;
+}
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 8 16 8 16;
+    -fx-background-insets: 0;
+}
+.tab-pane .tab .tab-label { -fx-text-fill: -muted; -fx-font-size: 13px; }
+.tab-pane .tab:selected {
+    -fx-border-color: transparent transparent -primary transparent;
+    -fx-border-width: 0 0 3 0;
+}
+.tab-pane .tab:selected .tab-label { -fx-text-fill: -primary; -fx-font-weight: bold; }
+.tab-pane .tab:selected .focus-indicator { -fx-border-color: transparent; }
+.tab-pane > .tab-content-area { -fx-background-color: -bg; }
+
+/* ---------- Tablolar ---------- */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -border;
+    -fx-border-radius: 8;
+    -fx-padding: 2;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #f7f9fb;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-size: 36;
+}
+.table-view .column-header .label { -fx-text-fill: -muted; -fx-font-weight: bold; -fx-font-size: 12px; -fx-alignment: center-left; -fx-padding: 0 0 0 6; }
+.table-view .column-header-background { -fx-background-color: #f7f9fb; }
+.table-row-cell { -fx-background-color: white; -fx-cell-size: 34; -fx-border-color: transparent transparent #f0f2f5 transparent; }
+.table-row-cell:odd { -fx-background-color: #fbfcfd; }
+.table-row-cell:hover { -fx-background-color: #eef6f9; }
+.table-row-cell:selected { -fx-background-color: #d7ecf3; }
+.table-row-cell:selected .table-cell { -fx-text-fill: -text; }
+.table-cell { -fx-padding: 0 0 0 8; -fx-border-color: transparent; -fx-alignment: center-left; }
+.table-view .placeholder .label { -fx-text-fill: -muted; }
+
+/* ---------- Pencereler (Dialog / Alert) ---------- */
+.dialog-pane { -fx-background-color: white; }
+.dialog-pane > .header-panel {
+    -fx-background-color: #f7f9fb;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-padding: 14 18 14 18;
+}
+.dialog-pane > .header-panel .label { -fx-font-size: 15px; -fx-font-weight: bold; }
+.dialog-pane > .content { -fx-padding: 16 18 8 18; }
+.dialog-pane > .button-bar > .container { -fx-padding: 10 18 14 18; }
+
+/* ---------- Diğer ---------- */
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.stat {
+    -fx-background-color: #f7f9fb;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16 10 16;
+}
+.stat-value { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -primary; }
+.stat-label { -fx-text-fill: -muted; -fx-font-size: 12px; }
