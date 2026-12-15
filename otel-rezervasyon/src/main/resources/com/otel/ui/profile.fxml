@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Müşteri "Profilim" sekmesi (Kişi A) -->
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otel.ui.ProfileController" fitToWidth="true">
+    <VBox spacing="20">
+        <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+        <Label text="Profilim" styleClass="page-title"/>
+
+        <HBox spacing="20">
+            <!-- Bilgiler -->
+            <VBox styleClass="card" spacing="14" HBox.hgrow="ALWAYS" maxWidth="460">
+                <Label text="Profil Bilgileri" styleClass="section-title"/>
+
+                <HBox spacing="24">
+                    <VBox spacing="2">
+                        <Label text="Ad Soyad" styleClass="field-label"/>
+                        <Label fx:id="nameLabel" styleClass="value-strong" style="-fx-font-size: 15px;"/>
+                    </VBox>
+                    <VBox spacing="2">
+                        <Label text="Müşteri No" styleClass="field-label"/>
+                        <Label fx:id="customerNoLabel" styleClass="value-strong" style="-fx-font-size: 15px;"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="4">
+                    <Label text="E-posta" styleClass="field-label"/>
+                    <TextField fx:id="emailField"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Telefon" styleClass="field-label"/>
+                    <TextField fx:id="phoneField" promptText="05XXXXXXXXX"/>
+                </VBox>
+
+                <Label fx:id="contactMessage" wrapText="true"/>
+                <Button text="İletişim Bilgilerini Kaydet" onAction="#onSaveContact" styleClass="primary"/>
+            </VBox>
+
+            <!-- Şifre değiştirme -->
+            <VBox styleClass="card" spacing="14" HBox.hgrow="ALWAYS" maxWidth="460">
+                <Label text="Şifre Değiştir" styleClass="section-title"/>
+                <VBox spacing="4">
+                    <Label text="Mevcut şifre" styleClass="field-label"/>
+                    <PasswordField fx:id="oldPasswordField"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Yeni şifre" styleClass="field-label"/>
+                    <PasswordField fx:id="newPasswordField" promptText="En az 6 karakter"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Yeni şifre (tekrar)" styleClass="field-label"/>
+                    <PasswordField fx:id="newPasswordAgainField"/>
+                </VBox>
+
+                <Label fx:id="passwordMessage" wrapText="true"/>
+                <Button text="Şifreyi Değiştir" onAction="#onChangePassword" styleClass="primary"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

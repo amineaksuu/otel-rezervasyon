@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Personel "Müşteriler" sekmesi (Kişi A): listeleme, arama, ekleme, düzenleme, silme, detay -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otel.ui.StaffCustomersController" spacing="14">
+    <padding><Insets top="22" right="24" bottom="20" left="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox>
+            <Label text="Müşteriler" styleClass="page-title"/>
+            <Label fx:id="countLabel" styleClass="muted"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Yeni Müşteri" onAction="#onNew" styleClass="primary"/>
+    </HBox>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Ad, soyad, telefon veya müşteri no ile ara" prefWidth="360"
+                   onAction="#onSearch"/>
+        <Button text="Ara" onAction="#onSearch"/>
+        <Button text="Temizle" onAction="#onShowAll"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="detailButton" text="Detay" onAction="#onDetail"/>
+        <Button fx:id="editButton"   text="Düzenle" onAction="#onEdit"/>
+        <Button fx:id="deleteButton" text="Sil" onAction="#onDelete" styleClass="danger"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Kayıtlı müşteri bulunamadı." styleClass="muted"/></placeholder>
+    </TableView>
+
+    <Label text="İpucu: Müşterinin rezervasyon ve ödeme geçmişini görmek için satıra çift tıklayın." styleClass="muted"/>
+</VBox>
