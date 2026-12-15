@@ -56,7 +56,8 @@ public class StaffReservationsController {
 
     @FXML
     private void initialize() {
-        typeBox.setItems(FXCollections.observableArrayList(RoomType.values()));
+        typeBox.getItems().add(null);     // "Tümü" seçeneği: filtre yok (metin FXML'deki promptText'ten gelir)
+        typeBox.getItems().addAll(RoomType.values());
         typeBox.setConverter(display(RoomType::getDisplayName));
 
         table.getColumns().add(Columns.of("No", Reservation::getId, 50));
@@ -229,7 +230,7 @@ public class StaffReservationsController {
                 + " (" + Columns.date(r.getCheckInDate()) + " - " + Columns.date(r.getCheckOutDate()) + ")";
     }
 
-    private static String methodName(Payment.Method method) {
+    static String methodName(Payment.Method method) {
         return switch (method) {
             case CASH -> "Nakit";
             case CREDIT_CARD -> "Kredi Kartı";
