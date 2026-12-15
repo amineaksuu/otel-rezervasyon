@@ -19,7 +19,7 @@
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE">
             <Tab text="Oda Ara ve Rezervasyon">
-                <Label text="TODO (Kişi B + C): tarih, kişi sayısı, oda tipi ile arama; sonuç tablosu; Rezerve Et butonu"/>
+                <fx:include source="customer-room-search.fxml"/>
             </Tab>
             <Tab text="Rezervasyonlarım">
                 <fx:include source="my-reservations.fxml"/>

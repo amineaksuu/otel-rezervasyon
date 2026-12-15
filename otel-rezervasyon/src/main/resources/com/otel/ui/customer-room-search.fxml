@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otel.ui.CustomerRoomSearchController" spacing="14">
+    <padding><Insets top="22" right="24" bottom="20" left="24"/></padding>
+
+    <Label text="Oda Ara" styleClass="page-title"/>
+
+    <HBox spacing="10" alignment="BOTTOM_LEFT">
+        <VBox spacing="4">
+            <Label text="Giriş tarihi"/>
+            <DatePicker fx:id="checkInPicker" prefWidth="150"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Çıkış tarihi"/>
+            <DatePicker fx:id="checkOutPicker" prefWidth="150"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Kişi sayısı"/>
+            <Spinner fx:id="guestSpinner" prefWidth="90" editable="true"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Oda tipi"/>
+            <ComboBox fx:id="typeCombo" promptText="Tümü" prefWidth="130"/>
+        </VBox>
+        <Button text="Ara" onAction="#onSearch" styleClass="primary"/>
+    </HBox>
+
+    <Label fx:id="summaryLabel" styleClass="muted"/>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Aramak için tarihleri seçin." styleClass="muted"/></placeholder>
+    </TableView>
+</VBox>

@@ -112,4 +112,13 @@ public class ReservationFacade {
     public ReservationService reservations() {
         return reservationService;
     }
+
+    private final ActivityLogDAO activityLogDAO = new ActivityLogDAO();
+
+    public List<String> recentActivity(int limit) {
+        return activityLogDAO.latest(limit);
+    }
 }
+
+
+

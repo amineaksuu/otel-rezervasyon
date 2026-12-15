@@ -22,7 +22,7 @@
                 <fx:include source="staff-customers.fxml"/>
             </Tab>
             <Tab text="Odalar">
-                <Label text="TODO (Kişi B): oda CRUD, numara/tip/kapasite ile arama, oda durumları"/>
+                <fx:include source="staff-rooms.fxml"/>
             </Tab>
             <Tab text="Rezervasyonlar">
                 <fx:include source="staff-reservations.fxml"/>
@@ -31,7 +31,7 @@
                 <fx:include source="staff-payments.fxml"/>
             </Tab>
             <Tab text="İşlem Günlüğü">
-                <Label text="TODO (Kişi B): Observer ile dolan activity_logs tablosunun listesi"/>
+                <fx:include source="staff-activity-log.fxml"/>
             </Tab>
         </TabPane>
     </center>

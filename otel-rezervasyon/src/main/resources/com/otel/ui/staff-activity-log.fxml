@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otel.ui.StaffActivityLogController" spacing="14">
+    <padding><Insets top="22" right="24" bottom="20" left="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox>
+            <Label text="İşlem Günlüğü" styleClass="page-title"/>
+            <Label fx:id="countLabel" styleClass="muted"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Yenile" onAction="#onRefresh" styleClass="primary"/>
+    </HBox>
+
+    <ListView fx:id="logList" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Henüz kayıt yok." styleClass="muted"/></placeholder>
+    </ListView>
+
+    <Label text="Kayıtlar rezervasyon olaylarında (oluşturma, iptal, check-in, check-out) otomatik eklenir. Yeni kayıtları görmek için Yenile'ye basın." styleClass="muted"/>
+</VBox>
