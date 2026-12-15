@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Personel "Ödemeler" sekmesi (Kişi C): ödeme durumu, ödeme geçmişi ve ödeme kaydı -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otel.ui.StaffPaymentsController" spacing="14">
+    <padding><Insets top="22" right="24" bottom="20" left="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox>
+            <Label text="Ödemeler" styleClass="page-title"/>
+            <Label fx:id="countLabel" styleClass="muted"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Yenile" onAction="#onRefresh"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Rezervasyon bulunamadı." styleClass="muted"/></placeholder>
+    </TableView>
+
+    <HBox spacing="14" minHeight="-Infinity">
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Ödeme Geçmişi" styleClass="section-title"/>
+            <TableView fx:id="historyTable" prefHeight="170" VBox.vgrow="ALWAYS">
+                <placeholder><Label fx:id="historyPlaceholder" styleClass="muted"/></placeholder>
+            </TableView>
+        </VBox>
+
+        <VBox styleClass="card" spacing="10" prefWidth="420" minWidth="-Infinity">
+            <Label text="Ödeme Kaydet" styleClass="section-title"/>
+            <Label fx:id="selectedLabel" styleClass="muted"/>
+            <HBox fx:id="formBox" spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Tutar (₺)" styleClass="field-label"/>
+                    <TextField fx:id="amountField" promptText="Örn. 1500,50" maxHeight="Infinity" VBox.vgrow="ALWAYS"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Ödeme yöntemi" styleClass="field-label"/>
+                    <ComboBox fx:id="methodBox" promptText="Seçin" prefWidth="170"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="errorLabel" styleClass="error-text" wrapText="true"/>
+            <Button fx:id="saveButton" text="Ödeme Kaydet" onAction="#onSave" styleClass="primary"/>
+        </VBox>
+    </HBox>
+</VBox>

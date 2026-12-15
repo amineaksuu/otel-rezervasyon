@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Müşteri "Geçmiş Konaklamalar" sekmesi (Kişi C): check-out yapılmış konaklamalar -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otel.ui.PastStaysController" spacing="14">
+    <padding><Insets top="22" right="24" bottom="20" left="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox>
+            <Label text="Geçmiş Konaklamalar" styleClass="page-title"/>
+            <Label fx:id="countLabel" styleClass="muted"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Yenile" onAction="#onRefresh"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Tamamlanmış konaklamanız bulunmuyor." styleClass="muted"/></placeholder>
+    </TableView>
+</VBox>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Personel "Rezervasyonlar" sekmesi (Kişi C): filtreleme, müşteri adına rezervasyon, check-in / check-out / iptal -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otel.ui.StaffReservationsController" spacing="14">
+    <padding><Insets top="22" right="24" bottom="20" left="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox>
+            <Label text="Rezervasyonlar" styleClass="page-title"/>
+            <Label fx:id="countLabel" styleClass="muted"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Yeni Rezervasyon" onAction="#onNew" styleClass="primary"/>
+    </HBox>
+
+    <HBox spacing="8" alignment="BOTTOM_LEFT">
+        <VBox spacing="4">
+            <Label text="Başlangıç" styleClass="field-label"/>
+            <DatePicker fx:id="fromPicker" prefWidth="140"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Bitiş" styleClass="field-label"/>
+            <DatePicker fx:id="toPicker" prefWidth="140"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Müşteri adı" styleClass="field-label"/>
+            <TextField fx:id="customerField" prefWidth="170" onAction="#onFilter"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Oda no" styleClass="field-label"/>
+            <TextField fx:id="roomField" prefWidth="80" onAction="#onFilter"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Oda tipi" styleClass="field-label"/>
+            <ComboBox fx:id="typeBox" promptText="Tümü" prefWidth="130"/>
+        </VBox>
+        <Button text="Filtrele" onAction="#onFilter"/>
+        <Button text="Temizle" onAction="#onClear"/>
+    </HBox>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label fx:id="errorLabel" styleClass="error-text"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="checkInButton"  text="Check-in"  onAction="#onCheckIn"/>
+        <Button fx:id="checkOutButton" text="Check-out" onAction="#onCheckOut"/>
+        <Button fx:id="cancelButton"   text="İptal Et"  onAction="#onCancel" styleClass="danger"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Rezervasyon bulunamadı." styleClass="muted"/></placeholder>
+    </TableView>
+</VBox>
